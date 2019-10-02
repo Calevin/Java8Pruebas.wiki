@@ -9,9 +9,31 @@
 ## Anatomía de un Stream
  Se divide en 3 partes
  
-1. Fuente
-2. Operaciones Intermedias (filter, map, order, function, sorted, distinct, limit)
-3. Operación final (toArray, forEach, Collectors.toList, Collectors.toSet, Collectors.toMap, etc)
+1. Fuente (solo uno)
+
+* A partir de colecciones
+* Directamente de valores
+* Generadores (stream infinitos): Stream.interate(0, number -> number + 2)
+* Resources (por ejemplo archivos): Files.lines(Paths.get("readme.txt"));
+* Rangos de stream
+
+2. Operaciones Intermedias (es opcional)
+
+* Filter
+* Map
+* Order
+* Function
+* Sorted
+* Distinct
+* Limit
+
+3. Operación final (solo uno)
+
+* toArray
+* forEach
+* Collectors.toList
+* Collectors.toSet
+* Collectors.toMap
 
 ### Ejemplo con clases anonimas
 ```Java
