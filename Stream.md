@@ -1,4 +1,7 @@
-## Caracteristicas
+## Definición
+ Secuencia de elementos de una fuente que soporta operaciones para el procesamiento de sus datos.
+
+## Características
 * Interfaz de secuencia de elementos
 * Con foco en procesamiento (no en almacenaje)
 * Se procesan bajo de demanda (lazy)
@@ -17,7 +20,7 @@
 * Resources (por ejemplo archivos): Files.lines(Paths.get("readme.txt"));
 * Rangos de stream
 
-2. Operaciones Intermedias (es opcional)
+2. Operaciones Intermedias (es opcional) retornan otro Stream, son encoladas hasta que una operación terminal sea invocada
 
 * Filter
 * Map
