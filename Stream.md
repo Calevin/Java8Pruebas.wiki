@@ -1,5 +1,15 @@
 ## Definición
- Secuencia de elementos de una fuente que soporta operaciones para el procesamiento de sus datos.
+ Es un método conveniente de iterar sobre colecciones de una manera declarativa
+ Es una secuencia de elementos de una fuente que soporta operaciones para el procesamiento de sus datos.
+
+| Collections            | Streams       |
+|:---------------------- |-----------------------:|
+| Secuencia de elementos | Secuencia de elementos |
+| Calculo al construir   | Calculo al iterar |
+| Los datos están almacenados | Se calculan en tiempo de ejecución |
+| Iteración externa | Iteración interna |
+| Tamaño finito     | Tamaño infinito |
+
 
 ## Características
 * Interfaz de secuencia de elementos
