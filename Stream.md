@@ -1,6 +1,6 @@
 ## Definición
- Es un método conveniente de iterar sobre colecciones de una manera declarativa
- Es una secuencia de elementos de una fuente que soporta operaciones para el procesamiento de sus datos.
+* Es un método conveniente de iterar sobre colecciones de una manera declarativa
+* Es una secuencia de elementos de una fuente que soporta operaciones para el procesamiento de sus datos.
 
 | Collections            | Streams       |
 |:---------------------- |-----------------------:|
