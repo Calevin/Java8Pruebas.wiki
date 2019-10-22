@@ -1,5 +1,5 @@
 ## Definición
-* Es un método conveniente de iterar sobre colecciones de una manera declarativa
+* Es un método conveniente de iterar sobre colecciones de una manera declarativa (que necesito y no como lo necesito).
 * Es una secuencia de elementos de una fuente que soporta operaciones para el procesamiento de sus datos.
 
 ## Comparación entre Collections y Stream
@@ -18,8 +18,10 @@
 * Con foco en procesamiento (no en almacenaje)
 * Se procesan bajo de demanda (lazy)
 * Solo se recorren una vez
-* Soportan paralelismo
 * Pueden ser infinitos
+* Soportan paralelismo[1]
+
+[1] ¿Cuando usarlo? cuando los pasos sean sin estado (stateless) e independientes...
 
 ## Anatomía de un Stream
  Se divide en 3 partes
@@ -32,23 +34,59 @@
 * Resources (por ejemplo archivos): Files.lines(Paths.get("readme.txt"));
 * Rangos de stream
 
-2. Operaciones Intermedias (es opcional) retornan otro Stream, son encoladas hasta que una operación terminal sea invocada
+2. Operaciones Intermedias (es opcional) *siempre retornan otro Stream*, son encoladas hasta que una operación terminal sea invocada. Pueden ser sin estado o con otro estado.
 
 * Filter
+```Java
+ Stream<T> filter(Predicate<? super T> predicate);
+```
 * Map
+```Java
+ <R> Stream<R> map(Function<? super T, ? extends R> mapper);
+```
 * Order
+
 * Function
+
 * Sorted
+```Java
+ Stream<T> sorted(Comparator<? super T> comparator);
+ Stream<T> sorted(); //Usa comparator por defecto
+```
 * Distinct
+
 * Limit
 
-3. Operación final (solo uno)
+* Peek
+```Java
+Stream<T> peek(Consumer<? super T> action);
+```
+3. Operación final (solo uno). Pueden retornar un objeto, una colección o nada (void)
 
 * toArray
 * forEach
 * Collectors.toList
 * Collectors.toSet
 * Collectors.toMap
+* Reduce
+```Java
+//T,U -> R
+Optional<T> reduce(BinaryOperator<T> accumulator);
+```
+* Min/Max
+```Java
+Optional<T> min(Comparator<? super T> comparator);
+Optional<T> max(Comparator<? super T> comparator);
+```
+
+* Count
+
+* anyMatch/allMatch/noneMatch
+```Java
+boolean anyMatch(Predicate<? super T) predicate);
+boolean allMatch(Predicate<? super T) predicate);
+boolean noneMatch(Predicate<? super T) predicate);
+```
 
 ### Ejemplo con clases anonimas
 ```Java
