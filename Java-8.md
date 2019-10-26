@@ -27,17 +27,7 @@ public interface Predicate<T> {
 ```
 
 ## Referencias a métodos
- Permite usar un método con nombre como una lambda
 
-```Java
-//Lambda
- (str, c) -> str.indexOf(c)
-```
-
-```Java
-//Referencia a metodo
- String::indexOf
-```
 
 ## Stream
 
