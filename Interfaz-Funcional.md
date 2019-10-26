@@ -1,43 +1,5 @@
-## Descripción
- Una  interfaz funcional es una interfaz que **solo tiene un método abstracto**.
 
-_Nota:_ Las interfaces pueden tener uno o muchos por defecto (con cuerpo).
-
- Ejemplo:
-```Java
-@FunctionalInterface
-public interface Predicate<T> {
-
-    boolean test(T t);
-
-    default Predicate<T> negate() {
-        return (t) -> !test(t)
-    }
-}
-```
-
-## Hay 4 Grandes Grupos
-* Predicate<T> 
-```Java
-boolean test(T t)
-```
-Uso: Validación de criterios. Ejemplo: parámetro del filter en stream
-* Supplier<T> 
-```Java
-T get()
-```
-Uso: Creación de objetos
-* Consumer<T> 
-```Java
-void accept(T t)
-```
-Uso: Consumir métodos del parámetro. Tiene efectos secundarios. Ejemplo: parámetro de forEach de stream
-* Function<T, R> 
-```Java
-R apply(T t)
-```
-Uso: Convertir (mapear) de un valor a otro, recibe de un tipo devuelve otro (puede ser el mismo). Ejemplo: parámetro del map en stream
-## Comparación clase anónima vs Lambda para crear una Interfaz Funcional
+## Comparación Clase Anónima vs Lambda para crear una Interfaz Funcional
 
 Pensar en la firma del método abstracto de la interfaz funcional, sin nombre
 ```
